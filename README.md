@@ -40,7 +40,13 @@ If you're learning at your own pace:
 2. Clone this repository and install the Modernize CLI;
 3. Follow [`src/`](src/README.md) to upgrade one Java app and one .NET app, one at a time.
 
-> **Why only two apps?** The session portfolio has 22 applications. To keep the hands-on part short, this repo includes **one Java back end** (`CaldovaPaymentGateway`) and **one .NET back end** (`CaldovaDrugPricingService`), each with its own JSON config. The workflow is the same one you see in the videos; only the scale is smaller.
+> **Why only two apps?** The session portfolio has 22 applications. To keep the hands-on part short, this repo includes **one Java back end** (`CaldovaPaymentGateway`) and **one .NET back end** (`CaldovaDrugPricingService`). Both are in this repository; [local config guidance](src/README.md#the-json-configs) lets you target their folders separately. The workflow is the same one you see in the videos; only the scale is smaller.
+
+### Repeat Demo 1 and Demo 2
+
+- **Demo 1:** Customize the URLs and branches in [`examples/repos.json`](examples/repos.json), then run `modernize assess --source examples/repos.json`; use your own writable GitHub repositories before adding `--delegate cloud`.
+- **Demo 2:** Customize the Java 21 / Spring Boot 3 policies in [`examples/rulebook/agent-rulebook.md`](examples/rulebook/agent-rulebook.md), then follow the [Rulebook generation and planning steps](https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/modernization-agent/rulebooks); review compliance before execution.
+- See [CLI setup](https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/modernization-agent/quickstart) and the [command/config reference](https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/modernization-agent/cli-commands). These examples are opt-in, not automatic enforcement; the full 22-repository portfolio is unpublished.
 
 ### 🎯 Learning outcomes
 

@@ -90,31 +90,20 @@ src/CaldovaDrugPricingService/
 
 ## The JSON configs
 
-Use these examples as starting points for your own CLI config files. The config files are not included in this repository. The format is the same one you see at the start of **Video 1**: in the video it lists all 22 apps, and here each example lists one.
+The checked-in [`examples/repos.json`](../examples/repos.json) points to this session repository, which contains both apps. The [session README](../README.md#repeat-demo-1-and-demo-2) explains local and cloud assessment for **Video 1**. The full 22-repository portfolio is not published.
 
-**Java app**
+To target the extracted apps separately on your machine, save this JSON in a new local config file. Replace **every** `REPLACE-WITH-ABSOLUTE-PATH` with the absolute path to this checkout. These are local app folders, not separate published repositories.
 
 ```json
 {
   "repos": [
     {
       "name": "CaldovaPaymentGateway",
-      "path": "REPLACE-WITH-ABSOLUTE-PATH/src/CaldovaPaymentGateway",
-      "description": "Java 8 + Struts 1.x payment service to upgrade to Java 21"
-    }
-  ]
-}
-```
-
-**.NET app**
-
-```json
-{
-  "repos": [
+      "path": "REPLACE-WITH-ABSOLUTE-PATH/src/CaldovaPaymentGateway"
+    },
     {
       "name": "CaldovaDrugPricingService",
-      "path": "REPLACE-WITH-ABSOLUTE-PATH/src/CaldovaDrugPricingService",
-      "description": ".NET Framework 4.8 WCF pricing service to upgrade to .NET 10"
+      "path": "REPLACE-WITH-ABSOLUTE-PATH/src/CaldovaDrugPricingService"
     }
   ]
 }
@@ -122,13 +111,12 @@ Use these examples as starting points for your own CLI config files. The config 
 
 | Field | What it means |
 |---|---|
-| `name` | Friendly name shown in reports |
-| `path` | **Absolute** path to the app folder on your machine. Replace `REPLACE-WITH-ABSOLUTE-PATH-TO-THIS-REPO` with where you cloned this repo. |
-| `url` | Use this **instead of** `path` to point at a github.com repo, which is required for cloud agents. Add `"branch": "main"` alongside it. |
-| `description` | Optional note for people reading the file |
+| `name` | Distinct name for the repository or local project entry |
+| `path` | **Absolute** path to the local app folder; not supported for cloud delegation |
+| `url` | Git repository URL used **instead of** `path`; cloud delegation requires github.com |
+| `branch` | Branch to assess for a URL entry; use the repository's actual branch name |
 
-Use them like the videos show or test locally! 
-Learn how to do a step-by-step at the main documentation for the [Modernize CLI](https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/modernization-agent/overview)
+Pass your saved config's path to `modernize assess --source` for local assessment. Remove one entry if you want to assess only one app. See the [official CLI reference](https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/modernization-agent/cli-commands) for the documented format.
 
 ---
 
