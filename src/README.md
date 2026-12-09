@@ -90,7 +90,7 @@ src/CaldovaDrugPricingService/
 
 ## The JSON configs
 
-The checked-in [`examples/repos.json`](../examples/repos.json) points to this session repository, which contains both apps. The [session README](../README.md#demo-1-assessment-at-scale) explains local and cloud assessment for **Video 1**. The full 22-repository portfolio is not published.
+The checked-in [`examples/repos.json`](../examples/repos.json) points to this session repository, which contains both apps. The [session README](../README.md#repeat-demo-1-and-demo-2) explains local and cloud assessment for **Video 1**. The full 22-repository portfolio is not published.
 
 To target the extracted apps separately on your machine, save this JSON in a new local config file. Replace **every** `REPLACE-WITH-ABSOLUTE-PATH` with the absolute path to this checkout. These are local app folders, not separate published repositories.
 
