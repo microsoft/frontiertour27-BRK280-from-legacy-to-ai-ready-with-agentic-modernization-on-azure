@@ -40,7 +40,53 @@ If you're learning at your own pace:
 2. Clone this repository and install the Modernize CLI;
 3. Follow [`src/`](src/README.md) to upgrade one Java app and one .NET app, one at a time.
 
-> **Why only two apps?** The session portfolio has 22 applications. To keep the hands-on part short, this repo includes **one Java back end** (`CaldovaPaymentGateway`) and **one .NET back end** (`CaldovaDrugPricingService`), each with its own JSON config. The workflow is the same one you see in the videos; only the scale is smaller.
+> **Why only two apps?** The session portfolio has 22 applications. To keep the hands-on part short, this repo includes **one Java back end** (`CaldovaPaymentGateway`) and **one .NET back end** (`CaldovaDrugPricingService`). Both are in this repository; [local config guidance](src/README.md#the-json-configs) lets you target their folders separately. The workflow is the same one you see in the videos; only the scale is smaller.
+
+### Repeat Demo 1 and Demo 2
+
+These examples are inputs, not active configuration. They do not change the legacy apps or the recorded demos. Start with the [official CLI setup](https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/modernization-agent/quickstart): install the Modernize CLI and GitHub CLI, have a GitHub Copilot subscription, and authenticate with `gh auth login`.
+
+#### Demo 1: assessment at scale
+
+[`examples/repos.json`](examples/repos.json) uses the documented `repos` array with `name`, `url`, and `branch`. It points to this real repository, which contains both extracted Caldova apps. The unpublished 22-repository portfolio is not included; this sample has **one repository entry**, not one entry per app.
+
+From the repository root, run a local assessment:
+
+```shell
+modernize assess --source examples/repos.json
+```
+
+For your own portfolio, edit a copy: replace the URL and branch with repositories you can access, give each entry a distinct name, and add one entry per repository. Do not add tokens or credentials to the JSON. For individual local app folders, use the [`path` examples](src/README.md#the-json-configs) instead of `url` and `branch`.
+
+To repeat the cloud fan-out in Demo 1, **first replace the session repository URL with your own writable fork or repositories** and confirm cloud agent access is enabled. Cloud delegation supports github.com URLs, not local paths. It submits agent jobs and can create branches and pull requests in the target repositories:
+
+```shell
+modernize assess --source examples/repos.json --delegate cloud
+```
+
+See the [CLI reference and repository config format](https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/modernization-agent/cli-commands). Adding more real repository entries scales the input; it does not make the missing Caldova portfolio available.
+
+#### Demo 2: governance with a Rulebook
+
+[`examples/rulebook/agent-rulebook.md`](examples/rulebook/agent-rulebook.md) is a Markdown **policy source** for the Java Payment Gateway. It defines testable Java 21 / Spring Boot 3 targets, dependency, security, configuration, compatibility, and validation rules. Customize the targets and approval requirements for your organization before generating a Rulebook. Keep the route contracts if repeating this session's upgrade. Rulebooks describe requirements; the custom skills shown in Demo 2 describe procedures.
+
+The [official Rulebook workflow](https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/modernization-agent/rulebooks) generates `charter.md`, `targets.md`, and `policies.md` and publishes them to a central GitHub repository. The source file under `examples/` is not automatically discovered as an active Rulebook. Let the CLI generate the supported layout rather than copying the source into an invented application configuration directory.
+
+Create a dedicated, empty Rulebook repository you own, with write access for publishing and read access for planning. From this checkout's root, in Bash or a compatible shell, **replace both `REPLACE-WITH-...` values** below. Generation pushes files to that central repository; do not use an existing policy repository without reviewing the effect on its policies.
+
+```shell
+export MODERNIZE_PORTFOLIO_URL="https://github.com/REPLACE-WITH-YOUR-OWNER/REPLACE-WITH-YOUR-RULEBOOK-REPO"
+modernize rulebook create --file-path examples/rulebook/agent-rulebook.md --push-git-url "$MODERNIZE_PORTFOLIO_URL"
+```
+
+Review the generated documents in the central repository. In the **same terminal**, create a plan for the Java app in a working copy you can modify:
+
+```shell
+cd src/CaldovaPaymentGateway
+modernize plan create "Upgrade the Payment Gateway to Java 21 and Spring Boot 3 while preserving its public routes" --language java --plan-name brk280-rulebook-demo
+```
+
+The configured central repository supplies Rulebook context for planning; no extra Rulebook flag is needed. Review the generated `plan.md` and `rulebook-compliance.md` before executing anything. Check each rule against tasks and validation evidence: policy context and a compliance report do **not** guarantee automatic enforcement. This example stops at plan review and does not execute an upgrade. Live integration checks require the shared services missing from this checkout, as explained in [`src/`](src/README.md#good-to-know).
 
 ### 🎯 Learning outcomes
 
